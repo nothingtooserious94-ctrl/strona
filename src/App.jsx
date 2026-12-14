@@ -1,8 +1,9 @@
+import LearningPath from "./LearningPath";
 import Consent from "./Consent";
 import { track } from "./metrics";
 import Inquiry from "./Inquiry";
 import { optional } from "./site";
-import { Method, Quality } from "./Method";
+import { Method } from "./Method";
 import { Library, Reviews, Blog } from "./Library";
 import { Business, Adults } from "./Offers";
 import { useState, useRef } from "react";
@@ -111,7 +112,7 @@ export default function App({
               </div>
             </section>
             <Method />
-            <Quality />
+            <LearningPath />
           </>
         ) : path === "/materialy" && data.materials.length ? (
           <Library materials={data.materials} />

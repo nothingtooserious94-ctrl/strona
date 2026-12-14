@@ -39,8 +39,8 @@ export function Evidence() {
         <a className="link" href={routes.method}>
           Jak prowadzę zajęcia →
         </a>
-        <a className="link" href="/#jakosc">
-          Sprawdź oceny i źródło danych →
+        <a className="link" href={routes.method+"#metoda"}>
+          Obejrzyj film prezentacyjny →
         </a>
       </div>
     </aside>

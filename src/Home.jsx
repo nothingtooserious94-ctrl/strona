@@ -2,7 +2,6 @@ import BrandMap from "./BrandMap";
 import { FAQ, adultFAQ, businessFAQ } from "./Offers";
 import { ArrowRight } from "lucide-react";
 import { site, routes, labels } from "./site";
-import { Quality } from "./Method";
 export default function Home({ ask, articles }) {
   return (
     <>
@@ -122,7 +121,6 @@ export default function Home({ ask, articles }) {
           </div>
         </div>
       </section>
-      <Quality />
       {!articles && (
         <FAQ
           id="wiedza"

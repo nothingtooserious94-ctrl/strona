@@ -1,4 +1,3 @@
-import stats from "./statistics.json";
 const pillars = [
   [
     "Komunikacja na pierwszym miejscu",
@@ -92,39 +91,5 @@ export function Method() {
         </div>
       </section>
     </>
-  );
-}
-export function Quality() {
-  return (
-    <section id="jakosc">
-      <div className="wrap">
-        <h2>Jakość nauczania potwierdzona w praktyce</h2>
-        <div className="metrics">
-          <p>
-            <strong>{stats.lessons}</strong>Lekcji w {stats.year} roku
-          </p>
-          <p>
-            <strong>{stats.total}</strong>Ogólna ocena zajęć
-            <span aria-hidden="true" className="stars">
-              ★★★★★
-            </span>
-          </p>
-        </div>
-        {stats.ratings.map(([label, score]) => (
-          <div className="rating" key={label}>
-            {label}
-            <b>{score}/5</b>
-            <div>
-              <div
-                style={{ width: Number(score.replace(",", ".")) * 20 + "%" }}
-              />
-            </div>
-          </div>
-        ))}
-        <p className="text-sm mt-8">
-          {stats.source} Stan na {stats.date}
-        </p>
-      </div>
-    </section>
   );
 }
