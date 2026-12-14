@@ -7,9 +7,9 @@ function ConsentVideo() {
       {allowed ? (
               <div className="relative aspect-video overflow-hidden rounded-xl">
                 <iframe
-                  loading="lazy"
+                  loading="eager"
                   className="absolute inset-0 w-full h-full"
-                  src="https://www.youtube.com/embed/nEQekcQjJsI?rel=0&modestbranding=1"
+                  src="https://www.youtube.com/embed/nEQekcQjJsI?autoplay=1&playsinline=1&rel=0"
                   title="Poznaj mnie i mój styl pracy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -17,11 +17,18 @@ function ConsentVideo() {
                 />
               </div>
       ) : (
-        <p>Film prezentacyjny pochodzi z YouTube. Po wyrażeniu zgody Google otrzyma Twój adres IP i może korzystać z plików cookie. <a href="/polityka-prywatnosci">Polityka prywatności</a></p>
+        <button type="button" className="film-play" aria-label="Odtwórz film z YouTube" aria-describedby="film-info" onClick={() => setAllowed(true)}>
+          <img src="/marcin-nEQekcQjJsI.jpg" alt="" width="1280" height="720" />
+          <svg aria-hidden="true" viewBox="0 0 32 32"><path fill="white" d="M10 5 27 16 10 27Z" /></svg>
+        </button>
       )}
-      <button type="button" onClick={() => setAllowed(!allowed)}>
-        {allowed ? "Wycofaj zgodę i zamknij odtwarzacz" : "Zgadzam się na załadowanie YouTube"}
-      </button>
+      {allowed ? (
+        <button type="button" className="film-close" onClick={() => setAllowed(false)}>
+          Wycofaj zgodę i zamknij odtwarzacz
+        </button>
+      ) : (
+        <p id="film-info">Klikając „Odtwórz”, zgadzasz się na załadowanie YouTube. Google otrzyma Twój adres IP i może używać plików cookie. <a href="/polityka-prywatnosci">Polityka prywatności</a></p>
+      )}
     </div>
   );
 }
