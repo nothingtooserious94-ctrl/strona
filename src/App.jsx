@@ -415,7 +415,7 @@ export default function App() {
             </div>
             <div className="actions">
               <a
-                href="tel:737671073"
+                href="tel:+48737671073"
                 onClick={(e) => {
                   if (window.innerWidth > 768) {
                     e.preventDefault();
@@ -481,7 +481,7 @@ export default function App() {
               </a>
             </>
           )}
-          <a className="cta alt" href="tel:737671073">
+          <a className="cta alt" href="tel:+48737671073">
             <Phone />
             737 671 073
           </a>
