@@ -36,16 +36,6 @@ export default function EnglishTeacherWebsite() {
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                     <div className="rounded-2xl shadow-xl p-8 bg-orange-50 border border-orange-100 opacity-80">
                         <p className="text-lg font-medium">Po pierwszej lekcji zaczynasz mówić – bez perfekcjonizmu, ale skutecznie.</p>
-                        <div className="mt-6 flex items-center gap-3">
-                            <div className="flex -space-x-2 shrink-0 justify-start">
-                                {["https://randomuser.me/api/portraits/men/62.jpg", "https://randomuser.me/api/portraits/women/21.jpg", "https://randomuser.me/api/portraits/women/28.jpg"].map((src, i) => (<img key={i} src={src} className="w-8 h-8 rounded-full border-2 border-white object-cover" />))}{<div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold border-2 border-white">300+</div>}
-                            </div>
-                            <div className="text-gray-600 leading-tight">
-                                <p className="hidden sm:block text-sm">5000+ przeprowadzonych lekcji • 5★ ocen</p>
-                                <p className="block sm:hidden text-[11px]">5000+ lekcji</p>
-                                <p className="block sm:hidden text-[11px]">5★ ocen</p>
-                            </div>
-                        </div>
                     </div>
                 </motion.div>
             </section>
@@ -73,30 +63,6 @@ export default function EnglishTeacherWebsite() {
                 <div className="rounded-[32px] overflow-hidden shadow-2xl border border-black bg-black p-3"><div onClick={() => window.open('https://youtube.com/shorts/Ompad8UvEZM', '_blank')} className="aspect-video rounded-[26px] overflow-hidden relative cursor-pointer group"><img src="https://i.ytimg.com/vi/Ompad8UvEZM/hqdefault.jpg" alt="Poznaj mnie i mój styl pracy" className="w-full h-full object-cover object-center scale-[1.33] group-hover:scale-[1.38] transition duration-500" /><div className="absolute top-0 bottom-0 left-0 w-[22%] bg-black"></div><div className="absolute top-0 bottom-0 right-0 w-[22%] bg-black"></div><div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" /><div className="absolute inset-0 flex items-center justify-center"><div className="w-20 h-20 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-2xl group-hover:scale-110 transition"><span className="text-3xl ml-1">▶</span></div></div><div className="absolute bottom-6 left-6 right-6 flex items-end justify-between"><div><p className="text-white text-2xl font-semibold">Poznaj mnie i mój styl pracy</p><p className="text-gray-300 text-sm mt-1">Kliknij, aby otworzyć film na YouTube</p></div><button onClick={(e) => { e.stopPropagation(); (async () => { try { await navigator.clipboard.writeText('https://youtube.com/shorts/Ompad8UvEZM'); alert('Link skopiowany'); } catch (err) { const ta = document.createElement('textarea'); ta.value = 'https://youtube.com/shorts/Ompad8UvEZM'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); alert('Link skopiowany'); } })(); }} className="bg-white text-black px-4 py-2 rounded-full text-sm font-medium hover:scale-105 transition">Kopiuj link</button></div></div></div>
             </section>
 
-            {/* OPINIE */}
-            <section className="bg-orange-50 py-20">
-                <div className="max-w-6xl mx-auto px-6">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-semibold">Opinie kursantów</h2>
-                        <p className="text-gray-600 mt-4">Realne efekty. Realne osoby. Zero marketingowego bullshitu.</p>
-                        <div className="flex justify-center gap-10 mt-8">
-                            <div><p className="text-3xl font-bold">10+ lat</p><p className="text-gray-500 text-sm">doświadczenia</p></div>
-                            <div><p className="text-3xl font-bold">5000+</p><p className="text-gray-500 text-sm">lekcji</p></div>
-                            <div><p className="text-3xl font-bold">5.0★</p><p className="text-gray-500 text-sm">średnia ocen</p></div>
-                        </div>
-                    </div>
-                    <div className="grid md:grid-cols-3 gap-6">
-                        {[
-                            { name: "Emilia", avatar: "https://randomuser.me/api/portraits/women/12.jpg", text: "W kilka miesięcy przeszłam z A1 do rozmów na B1. Wszystko naturalnie, bez stresu. Marcin to tytan cierpliwości. Profesjonalne podejście." },
-                            { name: "Szymon", avatar: "https://randomuser.me/api/portraits/men/76.jpg", text: "W końcu przestałem się bać mówić. Rozmowa stała się przyjemnością. Polecam z całego serducha!" },
-                            { name: "Mateusz", avatar: "https://randomuser.me/api/portraits/men/23.jpg", text: "Na początku mówiłem pojedynczymi zdaniami i ciągle się zacinałem. Po kilku tygodniach zacząłem normalnie rozmawiać, nawet w pracy, gdzie wcześniej unikałem angielskiego =)" },
-                            { name: "Anna", avatar: "https://randomuser.me/api/portraits/women/63.jpg", text: "Ogromna różnica w pracy. Maile i spotkania przestały być problemem. W końcu czuję się swobodnie podczas rozmów." },
-                            { name: "Adam", avatar: "https://randomuser.me/api/portraits/men/62.jpg", text: "Zajęcia z Marcinem pozwoliły mi na pracę za granicą i otworzyły możliwości na globalny rynek." },
-                            { name: "Patrycja", avatar: "https://randomuser.me/api/portraits/women/28.jpg", text: "Dużo cierpliwości i świetna atmosfera. Z każdej lekcji wychodzę z konkretnymi umiejętnościami." }
-                        ].map((item, i) => (<motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.1 }} viewport={{ once: true }}><Card className="rounded-2xl shadow-sm hover:shadow-lg transition bg-orange-100 border-orange-200"><CardContent className="p-6"><div className="flex items-center gap-3 mb-3"><img src={item.avatar} className="w-10 h-10 rounded-full object-cover" /><div><p className="font-semibold">{item.name}</p><p className="text-green-500 text-sm">★★★★★</p></div></div><p className="text-gray-600">{item.text}</p></CardContent></Card></motion.div>))}
-                    </div>
-                </div>
-            </section>
 
             {/* OFERTA */}
             <section className="py-16 max-w-6xl mx-auto px-6">

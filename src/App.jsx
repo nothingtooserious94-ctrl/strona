@@ -1,183 +1,497 @@
-import React from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Phone, MessageCircle, Mail, X, Check, Users, Globe, User, FileText, Star } from "lucide-react";
-import { useState } from "react";
-import { motion } from "framer-motion";
+import {
+  Phone,
+  MessageCircle,
+  Mail,
+  X,
+  Check,
+  ArrowRight,
+  Menu,
+  Copy,
+} from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 
+const nav = {
+  firmy: "Dla firm",
+  filary: "Podejście",
+  metoda: "Jak uczę",
+  zajecia: "Zajęcia",
+  jakosc: "Jakość",
+  kontakt: "Kontakt",
+};
+const areas = [
+  "Swobodna komunikacja w międzynarodowym środowisku pracy.",
+  "Aktywny udział w spotkaniach biznesowych.",
+  "Prowadzenie rozmów z klientami i dostawcami.",
+  "Prezentowanie pomysłów, wyników i planów.",
+  "Wyrażanie opinii, argumentowanie i negocjowanie.",
+  "Słownictwo branżowe i komunikacja specjalistyczna.",
+  "Budowanie relacji zawodowych i small talk.",
+];
+const pillars = [
+  [
+    "Komunikacja na pierwszym miejscu",
+    "Rozmowa stanowi fundament zajęć, a gramatyka wspiera komunikację, zamiast ją zastępować.",
+  ],
+  [
+    "Język dopasowany do pracy",
+    "Materiały i sytuacje komunikacyjne dostosowane do branży oraz obowiązków zawodowych.",
+  ],
+  [
+    "Informacja zwrotna",
+    "Indywidualne wskazówki, korekta błędów i notatki umożliwiające utrwalanie materiału po zajęciach.",
+  ],
+  [
+    "Rozwijanie samodzielności",
+    "Budowanie umiejętności spontanicznego formułowania wypowiedzi bez ciągłego tłumaczenia z języka polskiego.",
+  ],
+  [
+    "Praktyczne materiały",
+    "Autentyczne sytuacje, naturalne słownictwo i zadania odzwierciedlające rzeczywiste potrzeby językowe.",
+  ],
+  [
+    "Nauka ukierunkowana na cel",
+    "Rozwijanie konkretnych kompetencji, a nie jedynie realizowanie kolejnych rozdziałów podręcznika.",
+  ],
+];
+const ratings = [
+  "Praktyczne wykorzystanie języka",
+  "Aktywna komunikacja i czas wypowiedzi kursanta",
+  "Prowadzenie angażujących zajęć",
+  "Dostosowanie zajęć do umiejętności kursanta",
+  "Jasność wyjaśniania zagadnień językowych",
+  "Informacja zwrotna dotycząca postępów",
+];
+const firm = "Zapytaj o szkolenia dla firm",
+  group = "Zapytaj o zajęcia grupowe",
+  person = "Zapytaj o zajęcia indywidualne";
+function Presentation() {
+  const [playing, play] = useState(false);
+  const [poster, showPoster] = useState(true);
+  return playing ? (
+    <iframe
+      className="absolute inset-0 w-full h-full"
+      src="https://www.youtube.com/embed/nEQekcQjJsI?autoplay=1&rel=0&modestbranding=1"
+      title="Poznaj mnie i mój styl pracy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allowFullScreen
+    />
+  ) : (
+    <button
+      className="absolute inset-0 w-full bg-sky-50 flex items-center justify-center"
+      aria-label="Odtwórz film prezentacyjny"
+      onClick={() => play(true)}
+    >
+      {poster && (
+        <img
+          className="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+          alt=""
+          src="https://i.ytimg.com/vi/nEQekcQjJsI/hqdefault.jpg"
+          onError={() => showPoster(false)}
+        />
+      )}
+      <span
+        className="relative bg-blue-700 text-white rounded-xl px-6 py-3"
+        aria-hidden="true"
+      >
+        ▶{!poster && " Odtwórz film"}
+      </span>
+    </button>
+  );
+}
 export default function App() {
-    const [showContactModal, setShowContactModal] = useState(false);
-    const [showPhoneModal, setShowPhoneModal] = useState(false);
-    const handlePhoneClick = (e) => {
-        if (window.innerWidth <= 768) return;
-        e.preventDefault();
-        setShowPhoneModal(true);
-    };
-    return (
-        <div className="min-h-screen bg-gradient-to-b from-sky-50 via-white to-sky-50 text-gray-900 overflow-x-hidden">
-            {/* HERO */}
-            <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
-                <div>
-                    <p className="text-sm font-semibold text-blue-600 mb-2">Angielski dla dorosłych • Konwersacje • Realne efekty</p>
-                    <h1 className="text-4xl md:text-5xl font-bold leading-tight">Zacznij mówić po angielsku już od pierwszej lekcji</h1>
-                    <p className="mt-6 text-lg text-gray-600">Angielski, którego naprawdę użyjesz — w pracy, na rozmowach i w życiu codziennym.<br />Bez stresu i zbędnej teorii.</p>
-                    <ul className="mt-6 space-y-3 text-gray-700">
-                        <li className="flex items-center gap-2"><Check size={16} className="text-black shrink-0" /><span className="font-medium">Przełamiesz blokadę mówienia</span></li>
-                        <li className="flex items-center gap-2"><Check size={16} className="text-black shrink-0" /><span className="font-medium">Nauka dopasowana do Twoich celów</span></li>
-                        <li className="flex items-center gap-2"><Check size={16} className="text-black shrink-0" /><span className="font-medium">Konkretny feedback po każdej lekcji</span></li>
-                    </ul>
-                    <div className="mt-8 flex flex-col gap-4 w-full">
-                        <Button onClick={() => setShowContactModal(true)} className="text-lg px-6 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 hover:text-white text-white w-full">Umów pierwszą lekcję</Button>
-                        <a href="tel:737671073" onClick={handlePhoneClick} className="inline-flex text-base px-6 py-2 rounded-2xl items-center justify-center gap-2 w-full bg-gray-50 border border-gray-300 hover:bg-gray-100 transition-colors text-inherit leading-none"><Phone size={18} /> 737 671 073</a>
-                    </div>
-                </div>
-
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <div className="rounded-2xl shadow-xl p-8 bg-orange-50 border border-orange-100 opacity-80">
-                        <p className="text-lg font-medium">Po pierwszej lekcji zaczynasz mówić – bez perfekcjonizmu, ale skutecznie.</p>
-                        <div className="mt-6 flex items-center gap-3">
-                            <div className="flex -space-x-2 shrink-0 justify-start">
-                                {["https://randomuser.me/api/portraits/men/62.jpg", "https://randomuser.me/api/portraits/women/21.jpg", "https://randomuser.me/api/portraits/women/28.jpg"].map((src, i) => (<img key={i} src={src} className="w-8 h-8 rounded-full border-2 border-white object-cover" alt="" />))}
-                                <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold border-2 border-white">300+</div>
-                            </div>
-                            <div className="text-gray-600 leading-tight">
-                                <p className="hidden sm:block text-sm font-medium">5000+ przeprowadzonych lekcji • 5★ ocen</p>
-                                <p className="block sm:hidden text-[11px] font-medium">5000+ lekcji</p>
-                                <p className="block sm:hidden text-[11px] font-medium">5★ ocen</p>
-                            </div>
-                        </div>
-                    </div>
-                </motion.div>
-            </section>
-
-            {/* DLACZEGO JA */}
-            <section className="bg-gray-50/60 py-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl md:text-4xl font-bold text-[#1a2b4b]">Dlaczego warto uczyć się ze mną?</h2>
-                        <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-blue-600" />
-                    </div>
-                    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 xl:gap-3">
-                        {[
-                            { icon: Users, title: "10+ lat doświadczenia", desc: "Indywidualnie, grupy, firmy" },
-                            { icon: MessageCircle, title: "100% praktycznej konwersacji", desc: "" },
-                            { icon: Globe, title: "Doświadczenie w USA i Anglii", desc: "Praca z native speakerami" },
-                            { icon: User, title: "Indywidualne podejście", desc: "każda lekcja dopasowana" },
-                            { icon: FileText, title: "Autorskie materiały", desc: "i realne scenariusze" },
-                            { icon: Star, title: "Feedback i notatki", desc: "po każdej lekcji" }
-                        ].map(({ icon: Icon, title, desc }, i) => (
-                            <div key={i} className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-3 py-6 text-center shadow-[0_4px_20px_rgba(26,43,75,0.06)] sm:px-4">
-                                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#eef2ff]">
-                                    <Icon size={30} strokeWidth={2.25} className="text-[#2563eb]" />
-                                </div>
-                                <p className="text-sm font-bold leading-snug text-[#1a2b4b] sm:text-[15px]">{title}</p>
-                                {desc && (
-                                    <p className="mt-2 text-xs leading-snug text-slate-500 sm:text-sm">
-                                        {desc}
-                                    </p>
-                                )}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* VIDEO */}
-            <section className="py-16 max-w-4xl mx-auto px-6">
-                <h2 className="text-3xl font-semibold mb-8 text-center">Poznaj mnie i mój styl pracy</h2>
-                <div className="rounded-[32px] overflow-hidden shadow-2xl border border-black bg-black p-3">
-                    <div className="aspect-video rounded-[26px] overflow-hidden relative bg-black">
-                        <iframe
-                            className="absolute inset-0 w-full h-full"
-                            src="https://www.youtube.com/embed/nEQekcQjJsI?rel=0&modestbranding=1"
-                            title="Poznaj mnie i mój styl pracy"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerPolicy="strict-origin-when-cross-origin"
-                            allowFullScreen
-                        />
-                    </div>
-                </div>
-            </section>
-
-            {/* OPINIE */}
-            <section className="bg-orange-50 py-20">
-                <div className="max-w-6xl mx-auto px-6">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-semibold">Opinie kursantów</h2>
-                        <p className="text-gray-600 mt-4">Szczerze o lekcjach i efektach nauki.</p>
-                        <div className="flex justify-center gap-10 mt-8">
-                            <div><p className="text-3xl font-bold">10+ lat</p><p className="text-gray-500 text-sm">doświadczenia</p></div>
-                            <div><p className="text-3xl font-bold">5000+</p><p className="text-gray-500 text-sm">lekcji</p></div>
-                            <div><p className="text-3xl font-bold">5.0★</p><p className="text-gray-500 text-sm">średnia ocen</p></div>
-                        </div>
-                    </div>
-                    <div className="grid md:grid-cols-3 gap-6">
-                        {[
-                            { name: "Emilia", avatar: "https://randomuser.me/api/portraits/women/12.jpg", text: "W kilka miesięcy przeszłam z A1 do rozmów na B1. Wszystko naturalnie, bez stresu. Marcin to tytan cierpliwości. Profesjonalne podejście." },
-                            { name: "Szymon", avatar: "https://randomuser.me/api/portraits/men/76.jpg", text: "Jeszcze niedawno bałem się mówić po angielsku. Dziś rozmowa sprawia mi przyjemność. Polecam Marcina z całego serducha!" },
-                            { name: "Mateusz", avatar: "https://randomuser.me/api/portraits/men/23.jpg", text: "Na początku mówiłem pojedynczymi zdaniami i ciągle się zacinałem. Po kilku tygodniach zacząłem normalnie rozmawiać, nawet w pracy, gdzie wcześniej unikałem angielskiego =)" },
-                            { name: "Anna", avatar: "https://randomuser.me/api/portraits/women/63.jpg", text: "Ogromna różnica w pracy. Maile i spotkania przestały być problemem. W końcu czuję się swobodnie podczas rozmów." },
-                            { name: "Adam", avatar: "https://randomuser.me/api/portraits/men/62.jpg", text: "Dzięki zajęciom z Marcinem zdobyłem pewność siebie w komunikacji po angielsku, co pomogło mi znaleźć pracę za granicą. Dziś mieszkam poza Polską i wiem, jak ogromną różnicę zrobiła ta inwestycja w siebie." },
-                            { name: "Patrycja", avatar: "https://randomuser.me/api/portraits/women/28.jpg", text: "Dużo cierpliwości i świetna atmosfera. Z każdej lekcji wychodzę z konkretnymi umiejętnościami." }
-                        ].map((item, i) => (<motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.1 }} viewport={{ once: true }}><Card className="rounded-2xl shadow-sm hover:shadow-lg transition bg-orange-100 border-orange-200"><CardContent className="p-6"><div className="flex items-center gap-3 mb-3"><img src={item.avatar} className="w-10 h-10 rounded-full object-cover" /><div><p className="font-semibold">{item.name}</p><p className="text-green-500 text-sm">★★★★★</p></div></div><p className="text-gray-600">{item.text}</p></CardContent></Card></motion.div>))}
-                    </div>
-                </div>
-            </section>
-
-            {/* OFERTA */}
-            <section className="py-16 max-w-6xl mx-auto px-6">
-                <h2 className="text-3xl font-semibold mb-10">Oferta</h2>
-                <div className="grid md:grid-cols-3 gap-8 items-stretch">
-                    <Card className="rounded-2xl shadow-md border-2 border-black h-full"><CardContent className="p-6 h-full flex flex-col"><h3 className="text-xl font-bold mb-4">1:1</h3><ul className="space-y-3 text-gray-600 flex-1">
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Nauka dopasowana do Twoich celów</li>
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Konwersacje + praktyczne scenariusze</li>
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Szybkie przełamanie bariery</li>
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Feedback po każdej lekcji</li>
-                    </ul><Button onClick={() => setShowContactModal(true)} className="mt-6 w-full rounded-2xl">Zacznij</Button></CardContent></Card>
-                    <Card className="rounded-2xl shadow-md border-2 border-black h-full"><CardContent className="p-6 h-full flex flex-col"><h3 className="text-xl font-bold mb-4">Grupy (2–3 osoby)</h3><ul className="space-y-3 text-gray-600 flex-1">
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Podobny poziom (weryfikacja przed startem)</li>
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Dynamiczne konwersacje</li>
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Więcej mówienia w krótszym czasie</li>
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Nauka przez interakcję</li>
-                    </ul><Button onClick={() => setShowContactModal(true)} className="mt-6 w-full rounded-2xl">Dołącz</Button></CardContent></Card>
-                    <Card className="rounded-2xl shadow-md border-2 border-black h-full"><CardContent className="p-6 h-full flex flex-col"><h3 className="text-xl font-bold mb-4">Firmy (B2B)</h3><ul className="space-y-3 text-gray-600 flex-1">
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Szkolenia dopasowane do branży</li>
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Komunikacja biznesowa i spotkania</li>
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Raporty postępów</li>
-                        <li className="flex items-start gap-2"><Check size={16} className="text-black mt-1 shrink-0" /> Elastyczne godziny</li>
-                    </ul><Button onClick={() => setShowContactModal(true)} className="mt-6 w-full rounded-2xl">Zapytaj o ofertę</Button></CardContent></Card>
-                </div>
-            </section>
-
-            <section className="bg-black text-white py-16 text-center px-6"><h2 className="text-3xl font-semibold">Zacznij mówić po angielsku już teraz</h2><p className="mt-4 text-gray-300">Jedna decyzja dzieli Cię od realnej zmiany.</p><Button onClick={() => setShowContactModal(true)} className="mt-8 text-lg px-8 py-4 rounded-2xl bg-white text-black hover:bg-gray-100 hover:text-black">Umów pierwszą lekcję</Button></section>
-            {showContactModal && (
-                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 relative">
-                        <button onClick={() => setShowContactModal(false)} className="absolute top-4 right-4 text-gray-400 hover:text-gray-700"><X size={22} /></button>
-                        <h3 className="text-2xl font-bold text-center">Porozmawiajmy</h3>
-                        <p className="text-gray-600 text-center mt-2">Wybierz najwygodniejszą formę kontaktu</p>
-                        <div className="mt-6 space-y-3">
-                            <a href="https://wa.me/48737671073?text=Cześć%20Marcin%2C%20chciałbym%20umówić%20pierwszą%20lekcję." target="_blank" className="flex items-center justify-center gap-3 w-full rounded-2xl bg-green-500 hover:bg-green-600 text-white py-3 font-medium"><MessageCircle size={18} /> WhatsApp</a>
-                            <a href="tel:737671073" className="flex items-center justify-center gap-3 w-full rounded-2xl bg-blue-600 hover:bg-blue-700 text-white py-3 font-medium"><Phone size={18} /> Zadzwoń</a>
-                            <a href="mailto:kiemar246@gmail.com?subject=Pierwsza lekcja" className="flex items-center justify-center gap-3 w-full rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-900 py-3 font-medium"><Mail size={18} /> Email</a>
-                        </div>
-                    </div>
-                </div>
-            )}
-            {showPhoneModal && (
-                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 relative">
-                        <button onClick={() => setShowPhoneModal(false)} className="absolute top-4 right-4 text-gray-400 hover:text-gray-700"><X size={22} /></button>
-                        <h3 className="text-2xl font-bold text-center">Zadzwoń</h3>
-                        <p className="text-gray-600 text-center mt-2">737 671 073</p>
-                        <div className="mt-6 space-y-3">
-                            <a href="tel:737671073" className="flex items-center justify-center gap-3 w-full rounded-2xl bg-blue-600 hover:bg-blue-700 text-white py-3 font-medium"><Phone size={18} /> Zadzwoń teraz</a>
-                            <button onClick={async () => { try { await navigator.clipboard.writeText('737671073'); alert('Numer skopiowany'); } catch (err) { const ta = document.createElement('textarea'); ta.value = '737671073'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); alert('Numer skopiowany'); } }} className="w-full rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-900 py-3 font-medium">Kopiuj numer</button>
-                        </div>
-                    </div>
-                </div>
-            )}
-            <footer className="py-10 text-center text-gray-500"><p>Marcin Kierzkowski</p></footer>
+  const [menu, toggle] = useState(false),
+    [topic, setTopic] = useState(person),
+    [status, setStatus] = useState("");
+  const dialog = useRef(),
+    reduced = useReducedMotion();
+  function ask(subject) {
+    setStatus("");
+    setTopic(subject);
+    dialog.current.showModal();
+  }
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText("737671073");
+      setStatus("Numer skopiowany");
+    } catch {
+      setStatus("Skopiuj numer ręcznie: 737 671 073");
+    }
+  }
+  const subject =
+    topic === firm
+      ? "Szkolenia dla firm"
+      : topic === group
+        ? "Zajęcia grupowe"
+        : "Zajęcia indywidualne";
+  return (
+    <>
+      <header
+        onKeyDown={(e) => {
+          if (e.key === "Escape") toggle(false);
+        }}
+      >
+        <div className="wrap">
+          <a href="#start" className="brand" onClick={() => toggle(false)}>
+            Marcin Kierzkowski
+          </a>
+          <button
+            className="mobile"
+            aria-label="Menu"
+            aria-expanded={menu}
+            onClick={() => toggle(!menu)}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+          <nav className={menu ? "open" : ""}>
+            {Object.entries(nav).map(([id, label]) => (
+              <a key={id} href={"#" + id} onClick={() => toggle(false)}>
+                {label}
+              </a>
+            ))}
+          </nav>
         </div>
-    );
+      </header>
+      <main>
+        <section id="start">
+          <div className="wrap">
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <p lang="en" className="tag">
+                English for Life. English for Business.
+              </p>
+              <h1>
+                Ucz się języka, którego <span>naprawdę potrzebujesz.</span>
+              </h1>
+              <p className="lead">
+                Angielski, który przekłada się na realną komunikację.
+              </p>
+              <p>
+                Kursy języka angielskiego dla firm i klientów indywidualnych.
+                Rozwijaj swobodę wypowiedzi, pewność siebie i umiejętność
+                skutecznego porozumiewania się w środowisku zawodowym oraz w
+                codziennym życiu.
+              </p>
+              <div className="actions">
+                <a className="cta" href="#firmy">
+                  Oferta dla firm <ArrowRight />
+                </a>
+                <a className="cta alt" href="#zajecia">
+                  Zajęcia indywidualne
+                </a>
+              </div>
+            </motion.div>
+            <img alt="" src="/london.svg" width="520" height="460" />
+          </div>
+        </section>
+        <section id="firmy">
+          <div className="wrap">
+            <h2>Kursy języka angielskiego dla firm</h2>
+            <div className="pair">
+              <div>
+                <h3>Skuteczna komunikacja w środowisku zawodowym</h3>
+                <p>
+                  Znajomość języka angielskiego to nie tylko znajomość
+                  słownictwa i zasad gramatycznych. To przede wszystkim
+                  umiejętność wykorzystania języka w rzeczywistych sytuacjach –
+                  podczas spotkań, negocjacji, rozmów z klientami czy codziennej
+                  współpracy z międzynarodowym zespołem.
+                </p>
+                <p>
+                  Prowadzę szkolenia językowe dla firm, koncentrując się na
+                  rozwijaniu praktycznych kompetencji komunikacyjnych
+                  pracowników. Program zajęć dostosowuję do specyfiki branży,
+                  obowiązków zawodowych oraz rzeczywistych potrzeb uczestników.
+                </p>
+              </div>
+              <div>
+                <h3>Obszary, nad którymi pracujemy:</h3>
+                <ul>
+                  {areas.map((a) => (
+                    <li key={a}>
+                      <Check />
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="note">
+              Celem szkolenia jest nie tylko poszerzanie wiedzy językowej, ale
+              przede wszystkim rozwijanie umiejętności jej samodzielnego
+              wykorzystania w praktyce.
+            </p>
+            <Button className="cta" onClick={() => ask(firm)}>
+              {firm}
+              <ArrowRight />
+            </Button>
+          </div>
+        </section>
+        <section id="filary">
+          <div className="wrap">
+            <h2>Co wyróżnia moje podejście?</h2>
+            <div className="pillars">
+              {pillars.map(([title, text], i) => (
+                <motion.article
+                  key={title}
+                  initial={reduced ? false : { y: 12 }}
+                  whileInView={{ y: 0 }}
+                  viewport={{ once: true }}
+                >
+                  <b>0{i + 1}</b>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="metoda">
+          <div className="wrap">
+            <h2>Poznaj moje podejście do nauczania</h2>
+            <div className="pair">
+              <div>
+                <p>
+                  Wieloletnia praca z osobami dorosłymi oraz prowadzenie szkoleń
+                  językowych dla firm pozwoliły mi dostrzec, że jednym z
+                  największych wyzwań w nauce języka angielskiego nie jest brak
+                  wiedzy, lecz trudność w jej wykorzystaniu podczas rzeczywistej
+                  rozmowy.
+                </p>
+                <p>
+                  Wielu kursantów zna zasady gramatyczne i posiada odpowiedni
+                  zasób słownictwa, jednak nadal odczuwa niepewność, gdy musi
+                  spontanicznie wyrazić swoją opinię, zareagować na pytanie czy
+                  poprowadzić rozmowę w języku angielskim.
+                </p>
+                <p>
+                  Dlatego w swojej pracy kładę szczególny nacisk na aktywną
+                  komunikację, naturalne konstrukcje językowe oraz stopniowe
+                  rozwijanie samodzielności językowej.
+                </p>
+                <p>
+                  Każde zajęcia są okazją do wykorzystania języka w praktyce.
+                  Tematy, materiały i ćwiczenia dobieram w oparciu o potrzeby
+                  kursantów, ich zainteresowania oraz środowisko zawodowe.
+                </p>
+              </div>
+              <div>
+                <div className="relative aspect-video overflow-hidden rounded-xl">
+                  <Presentation />
+                </div>
+                <a
+                  className="video-link"
+                  href="https://youtu.be/nEQekcQjJsI"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Obejrzyj film na YouTube ↗
+                </a>
+              </div>
+            </div>
+            <p className="note">
+              Zależy mi na tym, aby zdobywana wiedza nie pozostawała wyłącznie w
+              notatkach, lecz stawała się częścią aktywnej komunikacji.
+            </p>
+          </div>
+        </section>
+        <section id="zajecia">
+          <div className="wrap">
+            <h2>Zajęcia indywidualne i grupowe</h2>
+            <div className="pair">
+              <Card className="rounded-2xl shadow-none border-sky-200 h-full">
+                <CardContent className="p-6 h-full flex flex-col">
+                  <h3 className="text-xl font-bold mb-4">
+                    Zajęcia indywidualne
+                  </h3>
+                  <ul className="space-y-3 text-gray-600 flex-1">
+                    <li className="flex items-start gap-2">
+                      <Check size={16} className="text-black mt-1 shrink-0" />{" "}
+                      Nauka dopasowana do Twoich celów
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check size={16} className="text-black mt-1 shrink-0" />{" "}
+                      Konwersacje i praktyczne scenariusze
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check size={16} className="text-black mt-1 shrink-0" />{" "}
+                      Rozwijanie swobody wypowiedzi
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check size={16} className="text-black mt-1 shrink-0" />{" "}
+                      Informacja zwrotna po każdej lekcji
+                    </li>
+                  </ul>
+                  <Button onClick={() => ask(person)} className="mt-6 cta alt">
+                    {person}
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card className="rounded-2xl shadow-none border-sky-200 h-full">
+                <CardContent className="p-6 h-full flex flex-col">
+                  <h3 className="text-xl font-bold mb-4">
+                    Zajęcia w małych grupach (2–3 osoby)
+                  </h3>
+                  <ul className="space-y-3 text-gray-600 flex-1">
+                    <li className="flex items-start gap-2">
+                      <Check size={16} className="text-black mt-1 shrink-0" />{" "}
+                      Dobór uczestników o zbliżonym poziomie językowym
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check size={16} className="text-black mt-1 shrink-0" />{" "}
+                      Dynamiczne konwersacje
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check size={16} className="text-black mt-1 shrink-0" />{" "}
+                      Materiały dopasowane do potrzeb grupy
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check size={16} className="text-black mt-1 shrink-0" />{" "}
+                      Nauka przez interakcję
+                    </li>
+                  </ul>
+                  <Button onClick={() => ask(group)} className="mt-6 cta alt">
+                    {group}
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+        <section id="jakosc">
+          <div className="wrap">
+            <h2>Jakość nauczania potwierdzona w praktyce</h2>
+            <div className="metrics">
+              <p>
+                <strong>2140</strong>Lekcji w 2026 roku
+              </p>
+              <p>
+                <strong>5,0/5,0</strong>Ogólna ocena zajęć
+                <span aria-hidden="true" className="stars">
+                  ★★★★★
+                </span>
+              </p>
+            </div>
+            {ratings.map((label, i) => (
+              <div className="rating" key={label}>
+                {label}
+                <b>{i === 5 ? "4,9" : "5,0"}/5</b>
+                <div>
+                  <div style={{ width: i === 5 ? "98%" : "100%" }} />
+                </div>
+              </div>
+            ))}
+            <p className="text-sm mt-8">
+              Dane na podstawie statystyk dydaktycznych oraz ocen jakości
+              nauczania w ramach realizowanych lekcji i kursów językowych. Stan
+              na 14 grudnia 2026 r.
+            </p>
+          </div>
+        </section>
+        <section id="kontakt">
+          <div className="wrap">
+            <h2>Porozmawiajmy o współpracy</h2>
+            <p>
+              Niezależnie od tego, czy szukasz szkolenia językowego dla swojego
+              zespołu, czy chcesz rozwijać własne umiejętności językowe –
+              porozmawiajmy o Twoich potrzebach.
+            </p>
+            <div className="actions">
+              {[firm, person].map((name) => (
+                <Button
+                  key={name}
+                  className={name === firm ? "cta" : "cta alt"}
+                  onClick={() => ask(name)}
+                >
+                  {name}
+                </Button>
+              ))}
+            </div>
+            <div className="actions">
+              <a
+                href="tel:737671073"
+                onClick={(e) => {
+                  if (window.innerWidth > 768) {
+                    e.preventDefault();
+                    ask("Telefon");
+                  }
+                }}
+              >
+                <Phone />
+                737 671 073
+              </a>
+              <a href="mailto:kiemar246@gmail.com">
+                <Mail />
+                kiemar246@gmail.com
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer>Marcin Kierzkowski</footer>
+      <dialog
+        ref={dialog}
+        aria-labelledby="topic"
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <div className="p-7">
+          <button
+            aria-label="Zamknij"
+            className="float-right"
+            onClick={() => dialog.current.close()}
+          >
+            <X />
+          </button>
+          <h3 id="topic">{topic === "Telefon" ? "737 671 073" : subject}</h3>
+          {topic !== "Telefon" && (
+            <>
+              <a
+                className="cta"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={
+                  "https://wa.me/48737671073?text=" +
+                  encodeURIComponent(
+                    "Dzień dobry, interesują mnie " +
+                      subject.toLowerCase() +
+                      ". Czy mogę prosić o szczegóły?",
+                  )
+                }
+              >
+                <MessageCircle />
+                WhatsApp
+              </a>
+              <a
+                className="cta alt"
+                href={
+                  "mailto:kiemar246@gmail.com?subject=" +
+                  encodeURIComponent(subject)
+                }
+              >
+                <Mail />
+                E-mail
+              </a>
+            </>
+          )}
+          <a className="cta alt" href="tel:737671073">
+            <Phone />
+            737 671 073
+          </a>
+          <button className="cta alt" onClick={copy}>
+            <Copy />
+            Kopiuj numer
+          </button>
+          <p role="status">{status}</p>
+        </div>
+      </dialog>
+    </>
+  );
 }

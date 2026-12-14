@@ -1,0 +1,13 @@
+{
+  "env": { "browser": true, "node": true, "es2022": true },
+  "extends": "eslint:recommended",
+  "parserOptions": { "sourceType": "module", "ecmaFeatures": { "jsx": true } },
+  "plugins": ["react"],
+  "rules": {
+    "react/jsx-uses-vars": "error",
+    "react/jsx-uses-react": "error",
+    "react/jsx-key": "error",
+    "react/jsx-no-undef": "error"
+  },
+  "ignorePatterns": ["dist/"]
+}
