@@ -92,24 +92,3 @@ const sections = rules.map(({ source, headers }) =>
 );
 if (preview) sections[0] += "\n  X-Robots-Tag: noindex";
 writeFileSync("dist/_headers", sections.join("\n\n") + "\n");
-
-// Download once at build time. Visitors never contact YouTube for the poster.
-if (onPages) {
-  let saved = false;
-  for (const size of ["maxresdefault", "sddefault", "hqdefault", "mqdefault"]) {
-    try {
-      const response = await fetch("https://i.ytimg.com/vi/nEQekcQjJsI/" + size + ".jpg", {
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!response.ok || !response.headers.get("content-type")?.startsWith("image/jpeg")) continue;
-      const bytes = Buffer.from(await response.arrayBuffer());
-      if (bytes.length < 2000 || bytes.readUInt16BE() !== 0xffd8) continue;
-      writeFileSync("dist/marcin-nEQekcQjJsI.jpg", bytes);
-      saved = true;
-      break;
-    } catch (error) {
-      console.warn(size, error.message);
-    }
-  }
-  if (!saved) throw Error("Nie udało się pobrać miniatury YouTube");
-}
