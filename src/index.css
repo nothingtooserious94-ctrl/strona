@@ -948,3 +948,22 @@ nav {
 .examples img {
   margin-bottom: 16px;
 }
+.legal-info {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 680px;
+  margin: 12px auto 0;
+}
+.legal-info strong {
+  color: inherit;
+}
+.privacy .company {
+  margin-top: 20px;
+}
+.privacy h2 {
+  margin-bottom: 14px;
+}
+.privacy li {
+  display: list-item;
+}

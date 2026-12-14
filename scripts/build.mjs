@@ -6,11 +6,23 @@ import { site } from "../src/site.js";
 import { content } from "./content.mjs";
 const { shared, posts } = content(pages);
 const base = readFileSync("dist/index.html", "utf8");
-const origin = site.origin;
+const onPages = process.env.CF_PAGES === "1";
+const origin = process.env.SITE_ORIGIN || site.origin;
+if (!/^https:\/\/[a-z0-9-]+\.pages\.dev$/.test(origin))
+  throw Error("Niepoprawny adres Cloudflare Pages");
+if (onPages && process.env.VITE_COUNTS === "true")
+  throw Error("Analityka jest wyłączona");
 const safe = (x) => JSON.stringify(x).replaceAll("<", "\\u003c");
 const esc = (x) =>
   x.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
-const preview = process.env.VERCEL_ENV !== "production";
+const preview =
+  !onPages || process.env.CF_PAGES_BRANCH !== "website-v3-cloudflare";
+const company = {
+  "@type": "Organization",
+  name: "Mój Agent sp. z o.o.",
+  taxID: "5592072331",
+  url: origin + "/polityka-prywatnosci",
+};
 for (const [path, [name, desc]] of Object.entries({
   ...pages,
   "/404": ["Nie znaleziono strony", "Wróć do oferty zajęć."],
@@ -27,8 +39,10 @@ for (const [path, [name, desc]] of Object.entries({
   const schema = {
     "@context": "https://schema.org",
     ...(path.startsWith("/angielski-")
-      ? { "@type": "Service", name, provider: person, url }
-      : person),
+      ? { "@type": "Service", name, provider: company, url }
+      : path === "/polityka-prywatnosci"
+        ? company
+        : person),
   };
   const head = `<title>${title}</title>
 <meta name="description" content="${esc(desc)}">
@@ -68,3 +82,13 @@ writeFileSync(
   "dist/robots.txt",
   "User-agent: *\nAllow: /\nSitemap: " + origin + "/sitemap.xml\n",
 );
+
+const rules = JSON.parse(readFileSync("vercel.json", "utf8")).headers;
+const sections = rules.map(({ source, headers }) =>
+  [
+    source.replace("(.*)", "*"),
+    ...headers.map(({ key, value }) => "  " + key + ": " + value),
+  ].join("\n"),
+);
+if (preview) sections[0] += "\n  X-Robots-Tag: noindex";
+writeFileSync("dist/_headers", sections.join("\n\n") + "\n");

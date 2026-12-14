@@ -1,3 +1,4 @@
+import { Company, Privacy } from "./Legal";
 import LearningPath from "./LearningPath";
 import Consent from "./Consent";
 import { track } from "./metrics";
@@ -97,7 +98,9 @@ export default function App({
         </div>
       </header>
       <main id="tresc" tabIndex={-1}>
-        {(path === "/blog" || data.post) && data.articles?.length ? (
+        {path === "/polityka-prywatnosci" ? (
+          <Privacy />
+        ) : (path === "/blog" || data.post) && data.articles?.length ? (
           <Blog data={data} path={path} ask={ask} />
         ) : path === routes.contact ? null : path === routes.method ? (
           <>
@@ -190,6 +193,13 @@ export default function App({
           </a>
         )}{" "}
         Marcin Kierzkowski
+        <div className="legal-info">
+          <p>Usługi świadczy, umowy zawiera i faktury wystawia</p>
+          <Company />
+          <a className="link" href="/polityka-prywatnosci">
+            Polityka prywatności
+          </a>
+        </div>
       </footer>
       <dialog
         ref={dialog}

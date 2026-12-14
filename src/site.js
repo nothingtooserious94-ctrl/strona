@@ -3,7 +3,7 @@ export const site = {
   phone: "737671073",
   email: "kiemar246@gmail.com",
   portrait: null,
-  origin: "https://marcinkierzkowski.vercel.app",
+  origin: "https://marcinkierzkowski.pages.dev",
 };
 export const routes = {
   firm: "/angielski-dla-firm",

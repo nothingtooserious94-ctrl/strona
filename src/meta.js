@@ -1,4 +1,8 @@
 export const pages = {
+  "/polityka-prywatnosci": [
+    "Polityka prywatności i dane usługodawcy",
+    "Informacje o przetwarzaniu danych przez Mój Agent sp. z o.o., kontakcie z administratorem i prawach osób korzystających ze strony.",
+  ],
   "/": [
     "Angielski dla firm i dorosłych",
     "Praktyczny angielski w pracy i na co dzień. Zobacz, jak uczę dorosłych, porównaj formy zajęć i poznaj ofertę dla zespołów.",
