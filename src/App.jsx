@@ -246,15 +246,23 @@ export default function App() {
                 </p>
               </div>
               <div>
-                <div className="relative aspect-video overflow-hidden rounded-xl">
-                  <iframe
+                <div
+                  className="overflow-hidden shadow-2xl border border-black bg-black p-[1.4%]"
+                  style={{ borderRadius: "3.8% / 6.6%" }}
+                >
+                  <div
+                    className="relative aspect-video overflow-hidden bg-black"
+                    style={{ borderRadius: "3.2% / 5.7%" }}
+                  >
+                    <iframe
                       className="absolute inset-0 w-full h-full"
                       src="https://www.youtube.com/embed/nEQekcQjJsI?rel=0&modestbranding=1"
                       title="Poznaj mnie i mój styl pracy"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
-                  />
+                    />
+                  </div>
                 </div>
               </div>
             </div>
