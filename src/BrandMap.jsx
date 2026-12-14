@@ -7,7 +7,7 @@ import {
   Check,
   MessageCircle,
 } from "lucide-react";
-import { site, routes } from "./site";
+import { routes } from "./site";
 export default function BrandMap({ articles }) {
   const entries = [
     [
@@ -30,7 +30,7 @@ export default function BrandMap({ articles }) {
     ],
     [
       BookOpen,
-      "Baza wiedzy",
+      articles ? "Baza wiedzy" : "Najczęstsze pytania",
       articles
         ? "Sięgnij po artykuły o praktycznym angielskim."
         : "Sprawdź, jak ćwiczyć mówienie i utrwalać zwroty.",
@@ -56,8 +56,7 @@ export default function BrandMap({ articles }) {
   return (
     <section className="brandmap" aria-labelledby="map-title">
       <div className="wrap">
-        <h2 id="map-title">{site.name}</h2>
-        <p lang="en">English for Life. English for Business.</p>
+        <h2 id="map-title">Angielski dopasowany do Twoich potrzeb</h2>
         <div className="mapgrid">
           {entries.map(([Icon, title, description, href], i) => (
             <a href={href} key={title}>

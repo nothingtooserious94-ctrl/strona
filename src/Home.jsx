@@ -1,8 +1,9 @@
+import { Examples } from "./Library";
 import BrandMap from "./BrandMap";
 import { FAQ, adultFAQ, businessFAQ } from "./Offers";
 import { ArrowRight } from "lucide-react";
 import { site, routes, labels } from "./site";
-export default function Home({ ask, articles }) {
+export default function Home({ ask, articles, materials }) {
   return (
     <>
       <section id="start">
@@ -121,13 +122,12 @@ export default function Home({ ask, articles }) {
           </div>
         </div>
       </section>
-      {!articles && (
-        <FAQ
-          id="wiedza"
-          title="Baza wiedzy"
-          items={[adultFAQ[0], adultFAQ[2], adultFAQ[3], businessFAQ[0]]}
-        />
-      )}
+      <Examples materials={materials} />
+      <FAQ
+        id="wiedza"
+        title="Najczęstsze pytania"
+        items={[adultFAQ[0], adultFAQ[2], adultFAQ[3], businessFAQ[0]]}
+      />
     </>
   );
 }

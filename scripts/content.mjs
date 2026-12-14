@@ -26,6 +26,7 @@ export function content(pages) {
     else if (!youtube) url = m.url;
     return {
       id,
+      featured: m.featured === true,
       title,
       category,
       level,

@@ -14,7 +14,7 @@ export function Library({ materials }) {
               </h2>
               <div className="skills">
                 {list.map((m) => (
-                  <article key={m.id}>
+                  <article key={m.id} id={"material-" + m.id}>
                     {m.thumb && (
                       <img
                         src={m.thumb}
@@ -139,6 +139,44 @@ export function Blog({ data, path, ask }) {
       {optional.newsletter?.startsWith("https://") && (
         <a href={optional.newsletter}>Zapisz się do newslettera</a>
       )}
+    </section>
+  );
+}
+export function Examples({ materials = [] }) {
+  const selected = materials.filter((m) => m.featured);
+  if (selected.length !== 3 || new Set(selected.map((m) => m.id)).size !== 3)
+    return null;
+  return (
+    <section className="tint">
+      <div className="wrap">
+        <h2>Zobacz, jak wyglądają moje materiały</h2>
+        <div className="examples">
+          {selected.map((m) => (
+            <article key={m.id}>
+              {m.thumb && (
+                <img
+                  src={m.thumb}
+                  alt=""
+                  width="480"
+                  height="270"
+                  loading="lazy"
+                />
+              )}
+              <p className="tag">
+                {m.category} · {m.level}
+              </p>
+              <h3>
+                <a
+                  className="link"
+                  href={"/materialy#material-" + encodeURIComponent(m.id)}
+                >
+                  {m.title} →
+                </a>
+              </h3>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
