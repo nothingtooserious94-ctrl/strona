@@ -967,3 +967,8 @@ nav {
 .privacy li {
   display: list-item;
 }
+
+.video-consent { background:#edf7ff; border-radius:12px; text-align:center; }
+.video-consent p { padding:1.25rem 1rem 0; }
+.video-consent a { color:#075392; text-decoration:underline; }
+.video-consent button { margin:1rem 5%; max-width:90%; padding:.75rem 1rem; border-radius:8px; background:#075392; color:white; font-weight:600; }

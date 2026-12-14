@@ -1,3 +1,31 @@
+import { useState } from "react";
+
+function ConsentVideo() {
+  const [allowed, setAllowed] = useState(false);
+  return (
+    <div className="video-consent">
+      {allowed ? (
+              <div className="relative aspect-video overflow-hidden rounded-xl">
+                <iframe
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full"
+                  src="https://www.youtube.com/embed/nEQekcQjJsI?rel=0&modestbranding=1"
+                  title="Poznaj mnie i mój styl pracy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+      ) : (
+        <p>Film prezentacyjny pochodzi z YouTube. Po wyrażeniu zgody Google otrzyma Twój adres IP i może korzystać z plików cookie. <a href="/polityka-prywatnosci">Polityka prywatności</a></p>
+      )}
+      <button type="button" onClick={() => setAllowed(!allowed)}>
+        {allowed ? "Wycofaj zgodę i zamknij odtwarzacz" : "Zgadzam się na załadowanie YouTube"}
+      </button>
+    </div>
+  );
+}
+
 const pillars = [
   [
     "Komunikacja na pierwszym miejscu",
@@ -71,17 +99,7 @@ export function Method() {
               </p>
             </div>
             <div>
-              <div className="relative aspect-video overflow-hidden rounded-xl">
-                <iframe
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full"
-                  src="https://www.youtube.com/embed/nEQekcQjJsI?rel=0&modestbranding=1"
-                  title="Poznaj mnie i mój styl pracy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              </div>
+              <ConsentVideo />
             </div>
           </div>
           <p className="note">

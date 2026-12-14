@@ -99,8 +99,9 @@ export function Privacy() {
         Odtwarzacz YouTube jest dostarczany przez Google. Po załadowaniu ramki
         Google może otrzymać adres IP, informacje o urządzeniu i źródle
         odwiedzin, korzystać z plików cookie lub pamięci urządzenia oraz
-        powiązać aktywność z kontem użytkownika. Przy obecnym osadzeniu
-        połączenie może nastąpić przed odtworzeniem filmu. Szczegóły zawierają{" "}
+        powiązać aktywność z kontem użytkownika. Odtwarzacz ładujemy tylko za Twoją zgodą (art. 6 ust. 1 lit. a RODO).
+        Bez zgody możesz nadal korzystać ze strony. Zgodę możesz wycofać przyciskiem pod filmem, co zamyka odtwarzacz.
+        Po odświeżeniu strony ponownie zdecydujesz o załadowaniu filmu. Szczegóły zawierają{" "}
         <a href="https://policies.google.com/privacy?hl=pl">
           zasady prywatności Google
         </a>
