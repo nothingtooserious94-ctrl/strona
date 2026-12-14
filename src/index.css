@@ -689,3 +689,6 @@ details p {
   margin-left: 1rem;
   list-style: disc;
 }
+body {overflow-wrap:anywhere}
+.actions > *, .cta, .brand, .link {min-width:0;max-width:100%}
+nav {flex-wrap:wrap}
