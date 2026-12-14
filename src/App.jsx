@@ -120,7 +120,7 @@ export default function App({
         ) : [routes.person, routes.group].includes(path) ? (
           <Adults ask={ask} grouped={path === routes.group} />
         ) : path === "/" ? (
-          <Home ask={ask} />
+          <Home articles={Boolean(data.articles?.length)} ask={ask} />
         ) : (
           <section className="wrap">
             <h1>Nie znaleziono strony</h1>

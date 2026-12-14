@@ -1,7 +1,9 @@
+import BrandMap from "./BrandMap";
+import { FAQ, adultFAQ, businessFAQ } from "./Offers";
 import { ArrowRight } from "lucide-react";
 import { site, routes, labels } from "./site";
 import { Quality } from "./Method";
-export default function Home({ ask }) {
+export default function Home({ ask, articles }) {
   return (
     <>
       <section id="start">
@@ -43,6 +45,7 @@ export default function Home({ ask }) {
           )}
         </div>
       </section>
+      <BrandMap articles={articles} />
       <section>
         <div className="wrap split">
           <div>
@@ -120,6 +123,13 @@ export default function Home({ ask }) {
         </div>
       </section>
       <Quality />
+      {!articles && (
+        <FAQ
+          id="wiedza"
+          title="Baza wiedzy"
+          items={[adultFAQ[0], adultFAQ[2], adultFAQ[3], businessFAQ[0]]}
+        />
+      )}
     </>
   );
 }

@@ -1,10 +1,10 @@
 import { labels, routes } from "./site";
 
-export function FAQ({ items }) {
+export function FAQ({ items, id, title = "Najczęstsze pytania" }) {
   return (
-    <section className="faq">
+    <section className="faq" id={id}>
       <div className="wrap split">
-        <h2>Najczęstsze pytania</h2>
+        <h2>{title}</h2>
         <div>
           {items.map(([q, a]) => (
             <details key={q}>
@@ -95,7 +95,7 @@ export const process = [
     "Po czym poznamy, że uczestnik samodzielniej radzi sobie z danym zadaniem?",
   ],
 ];
-const businessFAQ = [
+export const businessFAQ = [
   [
     "Czy program można dopasować do branży?",
     "Tak. Dobieram język do obowiązków pracowników. Inne zwroty przydadzą się podczas omawiania reklamacji, a inne przy przekazywaniu zmiany.",
@@ -187,7 +187,7 @@ export function Business({ ask }) {
               ustalamy przed rozpoczęciem szkolenia.
             </p>
           </div>
-          <ol>
+          <ol className="steps">
             {process.map(([h, p], i) => (
               <li key={h}>
                 <b>0{i + 1}</b>
@@ -204,7 +204,7 @@ export function Business({ ask }) {
     </>
   );
 }
-const adultFAQ = [
+export const adultFAQ = [
   [
     "Czy mogę ćwiczyć mówienie, jeśli długo szukam słów?",
     "Tak. Zaczynamy od krótkich odpowiedzi na znany temat. Potem zmieniam jeden szczegół, żeby można było użyć znanego zwrotu w nowej sytuacji.",
