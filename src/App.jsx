@@ -67,42 +67,6 @@ const ratings = [
 const firm = "Zapytaj o szkolenia dla firm",
   group = "Zapytaj o zajęcia grupowe",
   person = "Zapytaj o zajęcia indywidualne";
-function Presentation() {
-  const [playing, play] = useState(false);
-  const [poster, showPoster] = useState(true);
-  return playing ? (
-    <iframe
-      className="absolute inset-0 w-full h-full"
-      src="https://www.youtube.com/embed/nEQekcQjJsI?autoplay=1&rel=0&modestbranding=1"
-      title="Poznaj mnie i mój styl pracy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerPolicy="strict-origin-when-cross-origin"
-      allowFullScreen
-    />
-  ) : (
-    <button
-      className="absolute inset-0 w-full bg-sky-50 flex items-center justify-center"
-      aria-label="Odtwórz film prezentacyjny"
-      onClick={() => play(true)}
-    >
-      {poster && (
-        <img
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
-          alt=""
-          src="https://i.ytimg.com/vi/nEQekcQjJsI/hqdefault.jpg"
-          onError={() => showPoster(false)}
-        />
-      )}
-      <span
-        className="relative bg-blue-700 text-white rounded-xl px-6 py-3"
-        aria-hidden="true"
-      >
-        ▶{!poster && " Odtwórz film"}
-      </span>
-    </button>
-  );
-}
 export default function App() {
   const [menu, toggle] = useState(false),
     [topic, setTopic] = useState(person),
@@ -283,16 +247,15 @@ export default function App() {
               </div>
               <div>
                 <div className="relative aspect-video overflow-hidden rounded-xl">
-                  <Presentation />
+                  <iframe
+                      className="absolute inset-0 w-full h-full"
+                      src="https://www.youtube.com/embed/nEQekcQjJsI?rel=0&modestbranding=1"
+                      title="Poznaj mnie i mój styl pracy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                  />
                 </div>
-                <a
-                  className="video-link"
-                  href="https://youtu.be/nEQekcQjJsI"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Obejrzyj film na YouTube ↗
-                </a>
               </div>
             </div>
             <p className="note">
