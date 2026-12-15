@@ -45,6 +45,7 @@ for (const [path, [name, desc]] of Object.entries({
         : person),
   };
   const head = `<title>${title}</title>
+${!preview && path === "/" ? '<meta name="google-site-verification" content="1Q9NzzGaWGcBOEvE2WDLq7Mbu5KDfU2Yp_fWDtzfWkQ" />' : ""}
 <meta name="description" content="${esc(desc)}">
 ${preview || path === "/404" ? '<meta name="robots" content="noindex">' : ""}
 <link rel="canonical" href="${url}">
