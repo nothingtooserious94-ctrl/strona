@@ -216,11 +216,11 @@ export default function App({
           >
             <X />
           </button>
-          <h3 id="topic">
+          <h2 id="topic">
             {topic === "Telefon"
               ? site.phone.match(/.{3}/g).join(" ")
               : subject}
-          </h3>
+          </h2>
           {topic !== "Telefon" && (
             <>
               <a

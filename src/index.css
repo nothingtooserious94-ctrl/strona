@@ -466,7 +466,12 @@ dialog button[aria-label] {
 dialog {
   max-height: 90dvh;
 }
-dialog h3 {
+dialog #topic {
+  font-size: 1.23rem;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  margin-bottom: 0;
+  max-width: none;
   margin-right: 30px;
 }
 body:has(dialog[open]) {
@@ -976,3 +981,41 @@ nav {
 .video-consent #film-info { margin:12px auto 0; font-size:.9rem; line-height:1.55; color:#40516a; }
 .video-consent a,.film-close { color:#075392; text-decoration:underline; }
 .film-close { padding:12px; }
+
+.mapgrid a {
+  grid-template-columns: 26% minmax(0,1fr);
+  padding-left:0;
+  overflow:hidden;
+  gap:clamp(14px,1.55vw,24px);
+}
+.mapgrid a > div {border:0;padding:0}
+.tile-photo {position:relative;align-self:stretch;margin-block:-22px;overflow:hidden;display:grid;place-items:center;background:#dcefff;color:#095fac}
+.tile-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+.tile-arrow {position:absolute;right:13px;bottom:11px;color:#075ba2}
+.mapgrid li svg {stroke-width:1.75;width:18px;height:18px}
+.mapgrid li {padding-right:18px}
+@media (max-width:600px){
+ .mapgrid a {gap:12px;padding:16px 9px 16px 0}
+ .tile-photo {margin-block:-16px}
+ .tile-arrow {right:7px;bottom:6px;width:16px}
+ .mapgrid li {font-size:.875rem;gap:6px;padding-right:6px}
+ .mapgrid li:last-child {padding-right:15px}
+ .mapgrid li svg {width:16px}
+
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) {
+ .mapgrid a {transition:transform 240ms ease,border-color 240ms ease,background-color 240ms ease}
+ .tile-photo img,.tile-arrow {transition:transform 260ms ease}
+ .mapgrid a:is(:hover,:focus-visible) {transform:translateY(-3px)}
+ .mapgrid a:is(:hover,:focus-visible) img {transform:scale(1.035)}
+ .mapgrid a:is(:hover,:focus-visible) .tile-arrow {transform:translateX(3px)}
+}
+@media(max-width:600px){
+ .mapgrid a {grid-template-columns:30% minmax(0,1fr)}
+}
+
+.mapgrid a:nth-child(1) img { object-position: 45% 45% }
+.mapgrid a:nth-child(2) img { object-position: 52% 43% }
+.mapgrid a:nth-child(3) img { object-position: 53% 10% }
+.mapgrid a:nth-child(4) img { object-position: 38% 30% }
