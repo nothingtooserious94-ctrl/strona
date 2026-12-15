@@ -1,3 +1,5 @@
+import { ConsentVideo } from "./Method";
+
 export function Library({ materials }) {
   return (
     <section>
@@ -15,7 +17,7 @@ export function Library({ materials }) {
               <div className="skills">
                 {list.map((m) => (
                   <article key={m.id} id={"material-" + m.id}>
-                    {m.thumb && (
+                    {m.thumb && !m.youtube && (
                       <img
                         src={m.thumb}
                         alt=""
@@ -49,13 +51,7 @@ export function Library({ materials }) {
                         </a>
                       </>
                     ) : m.youtube ? (
-                      <iframe
-                        loading="lazy"
-                        title={m.title}
-                        className="aspect-video w-full"
-                        src={"https://www.youtube.com/embed/" + m.youtube}
-                        allowFullScreen
-                      />
+                      <ConsentVideo videoId={m.youtube} title={m.title} poster={m.thumb || null} />
                     ) : (
                       <a
                         data-event="social_click"
@@ -153,7 +149,7 @@ export function Examples({ materials = [] }) {
         <div className="examples">
           {selected.map((m) => (
             <article key={m.id}>
-              {m.thumb && (
+              {m.thumb && !m.youtube && (
                 <img
                   src={m.thumb}
                   alt=""

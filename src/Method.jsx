@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
-function ConsentVideo() {
+export function ConsentVideo({ videoId = "nEQekcQjJsI", title = "Poznaj mnie i mój styl pracy", poster = "/marcin-nEQekcQjJsI.jpg" }) {
+  const info = useId();
   const [allowed, setAllowed] = useState(false);
   return (
     <div className="video-consent">
@@ -9,16 +10,16 @@ function ConsentVideo() {
                 <iframe
                   loading="eager"
                   className="absolute inset-0 w-full h-full"
-                  src="https://www.youtube.com/embed/nEQekcQjJsI?autoplay=1&playsinline=1&rel=0"
-                  title="Poznaj mnie i mój styl pracy"
+                  src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`}
+                  title={title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
               </div>
       ) : (
-        <button type="button" className="film-play" aria-label="Odtwórz film z YouTube" aria-describedby="film-info" onClick={() => setAllowed(true)}>
-          <img src="/marcin-nEQekcQjJsI.jpg" alt="" width="1280" height="720" />
+        <button type="button" className="film-play" aria-label={`Odtwórz film z YouTube: ${title}`} aria-describedby={info} onClick={() => setAllowed(true)}>
+          {poster && <img src={poster} alt="" width="1280" height="720" />}
           <svg aria-hidden="true" viewBox="0 0 32 32"><path fill="white" d="M10 5 27 16 10 27Z" /></svg>
         </button>
       )}
@@ -27,7 +28,7 @@ function ConsentVideo() {
           Wycofaj zgodę i zamknij odtwarzacz
         </button>
       ) : (
-        <p id="film-info">Klikając „Odtwórz”, zgadzasz się na załadowanie YouTube. Google otrzyma Twój adres IP i może używać plików cookie. <a href="/polityka-prywatnosci">Polityka prywatności</a></p>
+        <p id={info}>Klikając „Odtwórz”, zgadzasz się na załadowanie YouTube. Google otrzyma Twój adres IP i może używać plików cookie. <a href="/polityka-prywatnosci">Polityka prywatności</a></p>
       )}
     </div>
   );

@@ -96,7 +96,7 @@ export function Privacy() {
       </p>
       <h2>Film i komunikatory</h2>
       <p>
-        Odtwarzacz YouTube jest dostarczany przez Google. Po załadowaniu ramki
+        Odtwarzacz YouTube dostarcza Google w trybie zwiększonej prywatności (www.youtube-nocookie.com). Po załadowaniu ramki
         Google może otrzymać adres IP, informacje o urządzeniu i źródle
         odwiedzin, korzystać z plików cookie lub pamięci urządzenia oraz
         powiązać aktywność z kontem użytkownika. Odtwarzacz ładujemy tylko za Twoją zgodą (art. 6 ust. 1 lit. a RODO).
