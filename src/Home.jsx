@@ -50,7 +50,7 @@ export default function Home({ ask, articles, materials }) {
         <div className="wrap split">
           <div>
             <p className="tag">Szkolenia dla firm</p>
-            <h2>Co Twój zespół ma umieć powiedzieć po angielsku?</h2>
+            <h2>O czym Twój zespół powinien swobodnie rozmawiać po angielsku?</h2>
             <a className="link" href={routes.firm}>
               Poznaj program i korzyści <ArrowRight />
             </a>
