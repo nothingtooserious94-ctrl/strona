@@ -1,3 +1,4 @@
+import { ConsentVideo } from "./Method";
 import {
   ArrowRight,
   Briefcase,
@@ -100,6 +101,9 @@ export default function BrandMap({ articles }) {
             Porozmawiajmy o Twoich potrzebach{" "}
             <ArrowRight size={17} aria-hidden="true" />
           </a>
+        </div>
+        <div className="home-film" id="film">
+          <ConsentVideo />
         </div>
       </div>
     </section>

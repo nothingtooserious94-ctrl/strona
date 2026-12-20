@@ -1,4 +1,3 @@
-import { ConsentVideo } from "./Method";
 import { Examples } from "./Library";
 import BrandMap from "./BrandMap";
 import { FAQ, adultFAQ, businessFAQ } from "./Offers";
@@ -19,9 +18,6 @@ export default function Home({ ask, articles, materials }) {
             <p className="lead">
               Angielski, który przekłada się na realną komunikację.
             </p>
-            <div className="home-film" id="film">
-              <ConsentVideo />
-            </div>
             <p>
               Prowadzę szkolenia dla firm i uczę dorosłych indywidualnie oraz w
               małych grupach. Na zajęciach ćwiczymy rozmowy, które czekają Cię w
