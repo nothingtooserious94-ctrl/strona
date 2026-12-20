@@ -95,7 +95,6 @@ export default function BrandMap({ articles }) {
           <a href={routes.method + "#droga"}>
             Jak zacząć naukę? <ArrowRight aria-hidden="true" size={18} />
           </a>
-          <a href={routes.method + "#metoda"}>Obejrzyj film prezentacyjny</a>
           <a className="cta" href="#kontakt">
             <MessageCircle aria-hidden="true" />
             Porozmawiajmy o Twoich potrzebach{" "}
