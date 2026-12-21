@@ -82,17 +82,19 @@ ${verification && !preview && path === "/" ? '<meta name="google-site-verificati
       ),
   );
 }
+const sitemapUrls = Object.keys(pages).map((path) => origin + path);
+writeFileSync("dist/sitemap.txt", sitemapUrls.join("\n") + "\n");
 writeFileSync(
   "dist/sitemap.xml",
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    Object.keys(pages)
-      .map((p) => "<url><loc>" + origin + p + "</loc></url>")
+    sitemapUrls
+      .map((url) => "<url><loc>" + url + "</loc></url>")
       .join("") +
     "</urlset>",
 );
 writeFileSync(
   "dist/robots.txt",
-  "User-agent: *\nAllow: /\nSitemap: " + origin + "/sitemap.xml\n",
+  `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\nSitemap: ${origin}/sitemap.txt\n`,
 );
 
 const rules = JSON.parse(readFileSync("vercel.json", "utf8")).headers;
